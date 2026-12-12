@@ -17,6 +17,8 @@ import base64
 import secrets
 import string
 import subprocess
+import ipaddress
+import re
 from datetime import datetime
 
 # ==================== ★★★ 流量阈值配置（都在这里，改数字就能用）★★★ ====================
@@ -89,6 +91,8 @@ def get_active_iface() -> str:
 
 
 IFACE = get_active_iface()
+if not re.fullmatch(r"[A-Za-z0-9_.@-]{1,15}", IFACE or ""):
+    IFACE = "eth0"  # 网卡名异常时回退，防 shell 注入
 
 
 def detect_ssh_port() -> int:
@@ -129,6 +133,11 @@ def get_ip_and_geo() -> tuple:
         rc, out, _ = run_cmd("curl -4 -fsS --max-time 3 https://ip.sb")
     if rc == 0 and out:
         ip_info = out.strip()
+    # 外部接口返回的 IP 先校验再进 shell，防被污染响应注入命令
+    try:
+        ipaddress.ip_address(ip_info)
+    except ValueError:
+        return ip_info, geo_result
     rc, out, _ = run_cmd(f"curl -4 -fsS --max-time 3 'http://ip-api.com/json/{ip_info}?lang=zh-CN'")
     if rc == 0 and out:
         try:
