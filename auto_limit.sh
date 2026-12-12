@@ -208,7 +208,11 @@ if [ -f "$STAT_FILE" ]; then
     IP_INFO=$(curl -4 -fsS --max-time 3 https://api.ipify.org 2>/dev/null || curl -4 -fsS --max-time 3 https://ip.sb 2>/dev/null || echo "获取失败")
     
     GEO_RESULT="未知地区"
-    API_RES=$(curl -4 -fsS --max-time 3 "http://ip-api.com/json/${IP_INFO}?lang=zh-CN" 2>/dev/null)
+    API_RES=""
+    # IP 先校验格式再拼 URL，防外部响应污染
+    if printf '%s' "$IP_INFO" | grep -Eq '^[0-9]{1,3}(\.[0-9]{1,3}){3}$'; then
+        API_RES=$(curl -4 -fsS --max-time 3 "http://ip-api.com/json/${IP_INFO}?lang=zh-CN" 2>/dev/null)
+    fi
     if [ -n "$API_RES" ]; then
         CI_NAME=$(echo "$API_RES" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('city','') if d.get('status')=='success' else '')" 2>/dev/null)
         [ -n "$CI_NAME" ] && GEO_RESULT="$CI_NAME"
