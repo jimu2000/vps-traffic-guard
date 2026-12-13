@@ -1,5 +1,11 @@
 # 🔔 VPS 卫士：流量监控、防挖矿、Oracle 账单预警
 
+## 📺 YouTube 视频教程 / Video Tutorials
+
+- [白嫖云实验室 Free Cloud Lab（中英教程 / Tutorials）](https://www.youtube.com/@FreeCloudLab)
+
+
+
 [English](README_EN.md) | 中文
 
 轻量级 VPS 安全监控脚本：**流量监控 + 防挖矿 + 持久化检测 + rootkit 扫描 + Oracle 账单监控**，异常时通过**加密 Bark 推送**第一时间通知到你的 iPhone。
