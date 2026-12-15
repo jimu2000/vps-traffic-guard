@@ -317,7 +317,7 @@ A: Debian / Ubuntu（使用 systemd 和 cron）。其他 Linux 发行版可能�
 
 ## 📄 许可证
 
-MIT License — 随便用，改了也不用告诉我。
+MIT License — 欢迎克隆、部署、修改与再分发使用；**须保留著作权声明**——再分发时须在副本或重要部分中保留 `Copyright (c) 2026 jimu2000` 与 MIT 许可声明，不得删除或冒充原作者。详见 [LICENSE](LICENSE)。
 
 ## 🙏 致谢
 
