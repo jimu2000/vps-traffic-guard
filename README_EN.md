@@ -317,7 +317,7 @@ A: Debian / Ubuntu (systemd + cron). Other Linux distributions may need minor ad
 
 ## 📄 License
 
-MIT License — use it however you like.
+MIT License — you are welcome to clone, deploy, modify and redistribute it; **the copyright notice must be retained** — redistributions must keep `Copyright (c) 2026 jimu2000` and the MIT permission notice in all copies or substantial portions, and must not remove it or claim original authorship. See [LICENSE](LICENSE).
 
 ## 🙏 Credits
 
